@@ -27,6 +27,10 @@
   SDET skills live inside the other worlds.
 - Hidden tests must be deterministic and use `check(actual, expected, label)` with a readable label; structural checks go
   through `ast_tools`. Exercises about an idiom should assert the idiom is used (`uses_name`, `count_calls`, ...).
+  Never read `src` as text (`src.count`, `in src`): comments, docstrings and strings would count as code. `body_lines`
+  skips comments and docstrings, `count_counters` finds `+=` and `x + 1` in the syntax tree only.
+- Pasting into a docstring is always allowed and never recorded (`src/editor/docstring.js`, tested in node): the owner
+  copies statements into docstrings, and prose is not what the paste guard trains.
 - Keep stories short: module story ≤ 90 words, exercise flavour line ≤ 60 words (the gate enforces both).
 - Idiom gym drills live in `content/src/gym/<family>/` (`_family.py` + drills of type retype/cloze/rewrite/predict, at most
   3 minutes, no levels). `VARIANTS = [dict(KEY=...)]` fills `@KEY@` placeholders in STARTER/SOLUTION/TESTS/MODEL/SNIPPET/

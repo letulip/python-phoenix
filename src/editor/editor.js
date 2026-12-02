@@ -1,5 +1,6 @@
 /** CodeMirror 6 wrapper: Python, 4-space indent, no autocomplete, optional paste blocking, run shortcuts. */
 import * as CM from "../../vendor/codemirror.js";
+import { pasteStaysInDocstring } from "./docstring.js";
 
 const baseTheme = CM.EditorView.theme({
   "&": { fontSize: "14px", height: "100%" },
@@ -29,8 +30,17 @@ export function createEditor({
     CM.indentWithTab,
   ]));
 
+  // A docstring is prose, not code: a paste that stays inside one is let in everywhere and never recorded.
+  const intoDocstring = (view, event) => {
+    const text = event.clipboardData?.getData("text/plain");
+    if (!text) return false;
+    const doc = view.state.doc.toString();
+    return view.state.selection.ranges.every((r) => pasteStaysInDocstring(doc, r.from, r.to, text));
+  };
+
   const pasteGuard = CM.EditorView.domEventHandlers({
-    paste(event) {
+    paste(event, view) {
+      if (intoDocstring(view, event)) return false;
       if (!pasteAllowed()) { event.preventDefault(); onPasteBlocked(); return true; }
       onPaste();
       return false;

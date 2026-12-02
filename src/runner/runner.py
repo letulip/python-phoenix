@@ -244,10 +244,37 @@ class AstTools:
         return False
 
     @staticmethod
-    def body_lines(src):
-        """Number of non-empty, non-comment lines."""
-        return sum(1 for line in src.splitlines()
-                   if line.strip() and not line.strip().startswith("#"))
+    def docstring_lines(src):
+        """Line numbers taken by docstrings (module, class and function)."""
+        lines = set()
+        for node in ast.walk(ast.parse(src)):
+            if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and node.body:
+                first = node.body[0]
+                if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) \
+                        and isinstance(first.value.value, str):
+                    lines.update(range(first.lineno, first.end_lineno + 1))
+        return lines
+
+    @classmethod
+    def body_lines(cls, src):
+        """Number of code lines: blank lines, comments and docstrings do not count."""
+        skip = cls.docstring_lines(src)
+        return sum(1 for number, line in enumerate(src.splitlines(), 1)
+                   if number not in skip and line.strip() and not line.strip().startswith("#"))
+
+    @staticmethod
+    def count_counters(src):
+        """Hand-held counters in the code: any augmented assignment (`n += 1`) and any `x + 1`.
+        Read from the syntax tree, so comments, docstrings and strings never count."""
+        count = 0
+        for node in ast.walk(ast.parse(src)):
+            if isinstance(node, ast.AugAssign):
+                count += 1
+            elif isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add) and any(
+                    isinstance(side, ast.Constant) and type(side.value) is int and side.value == 1
+                    for side in (node.left, node.right)):
+                count += 1
+        return count
 
     @staticmethod
     def max_duplicate_lines(src, min_len=12):

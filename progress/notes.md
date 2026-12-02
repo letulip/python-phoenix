@@ -26,3 +26,17 @@ EAFP, f-string specs, string methods) is the next step once the owner has traine
 ### Wave 2 · round 1
 
 1. The single-slice drills (last item, everything but the last, backwards copy) accepted `[i for i in items[:-1]]`: a comprehension is not a `for` statement, so "no loop" passed. Fixed in feat/wave-2: those three drills also forbid comprehensions and generator expressions and cap the body at one return line. The other rewrite drills were checked for the same trick: where a comprehension is the idiom it is allowed, elsewhere the structural tests already catch map/filter, elif chains and tuple-index tricks.
+
+### Wave 2 · round 2 (2026-12-02)
+
+1. PR #1 was merged at c858de9, so the round-1 slice fix (c386328) never reached main. It ships with this round's PR.
+2. price-list rejected a correct solution (`enumerate(zip(...), start=1)`): the "no hand-held counter" check searched the
+   source text for "+ 1" and found it in commented-out old code and in a docstring. All structural checks now read the
+   syntax tree: `count_counters` finds `+=` and `x + 1` only in code; `body_lines` skips docstrings as well as comments,
+   which also unbreaks "Swap without a temp" and the three single-slice drills when a docstring is present.
+3. The owner copies the statement into docstrings and asked for that not to count as a paste. A paste that lands inside a
+   docstring and leaves it closed where it was is now let in everywhere (drills and placement included) and never recorded.
+   Comments still count: uncommenting pasted code would bypass the typing the guard is for.
+4. Version 0.2.0 (sw.js, app.js, package.json): wave 2 shipped to main under 0.1.0.
+5. A literal "null" showed after printed output (since wave 1) and at the top of every course-task outcome (since
+   wave 2): a DOM append received null where it expected an element. Both spots fixed.

@@ -66,4 +66,22 @@ ex = runner.run_code(CODE, EXAMPLES)["examples"]
 json.dumps(ex)
 expect(ex[0]["status"] == "fail" and ex[0]["mismatch"]["kind"] == "str" and ex[0]["mismatch"]["pos"] == 13, f"example: {ex[0]}")
 expect(ex[1]["status"] == "fail" and ex[1]["mismatch"]["pos"] == 13 and ex[1]["actual"].count(" ") == 15, f"prints example: {ex[1]}")
+
+# Structural checks read the syntax tree: comments, docstrings and strings are not code.
+tools = runner.ast_tools
+COMMENTED = '''
+"""Module docstring that mentions n + 1."""
+
+def price_list(names, prices):
+    """Numbered lines, n + 1 style,
+    over two lines."""
+    # number = number + 1
+    # count += 1
+    label = "x + 1"
+    return [f"{n}. {a}: {b}" for n, (a, b) in enumerate(zip(names, prices), start=1)]
+'''
+expect(tools.count_counters(COMMENTED) == 0, f"count_counters sees comments or strings: {tools.count_counters(COMMENTED)}")
+expect(tools.count_counters("n = 0\nn += 1\nm = n + 1\nk = 1 + m\nj = n + 1.5\n") == 3, "count_counters misses += or + 1")
+expect(tools.body_lines(COMMENTED) == 3, f"body_lines counts docstrings: {tools.body_lines(COMMENTED)}")
+expect(tools.body_lines('def f(items):\n    """Doc."""\n    return items[:-1]\n') == 2, "body_lines: def plus return")
 print("check_runner: OK")
