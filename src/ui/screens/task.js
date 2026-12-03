@@ -185,7 +185,10 @@ export async function renderTask(ctx, root, param, query) {
 
   function outputBlock(res) {
     const box = h("div", { class: "output" }, h("h4", {}, t("task.output")));
-    if (res.stdout) box.append(h("pre", { class: "stdout" }, res.stdout), res.truncated ? h("p", { class: "muted small" }, t("task.outputTruncated")) : null);
+    if (res.stdout) {
+      box.append(h("pre", { class: "stdout" }, res.stdout));
+      if (res.truncated) box.append(h("p", { class: "muted small" }, t("task.outputTruncated")));
+    }
     else box.append(h("p", { class: "muted small" }, t("task.noOutput")));
     if (res.error) box.append(h("div", { class: "error-block" }, describeError(res.error)));
     return box;
@@ -365,7 +368,8 @@ export async function renderTask(ctx, root, param, query) {
       h("h3", {}, `${result === "passed" ? "✓" : "•"} ${label} · ${fmtDuration(attempt.activeSec)}`),
       isDiagnostic ? null : h("p", { class: "fun" }, randomFrom(t(result === "passed" ? "fun.pass" : "fun.gaveUp"))));
     if (!isDiagnostic) {
-      box.append(ruleBox());
+      const rule = ruleBox();
+      if (rule) box.append(rule);
       box.append(h("h4", {}, t("task.explanation")), h("p", {}, pick(task, "explanation")));
       const lv = task.levels;
       const solutionShownAsLevel = lv && [lv.middle.code, lv.senior.code].some((c) => c.trim() === task.solution.trim());

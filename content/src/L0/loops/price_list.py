@@ -73,7 +73,7 @@ def test_uses_zip_and_enumerate(src, ast_tools, check):
     check(ast_tools.uses_name(src, "enumerate"), True, "enumerate is used")
 
 def test_no_manual_counter(src, ast_tools, check):
-    check(ast_tools.count_nodes(src, "AugAssign") + src.count("+ 1"), 0, "no hand-held counter left")
+    check(ast_tools.count_counters(src), 0, "no hand-held counter left")
 '''
 
 LEVELS = dict(
