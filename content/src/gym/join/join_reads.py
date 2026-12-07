@@ -2,6 +2,7 @@ META = dict(
     id="gym.join.join-reads", type="predict", order=30,
     difficulty=1, minutes=1, world="neutral",
     concepts=["split-join", "string-slicing"],
+    core=['join', 'slice'],
     title="Read four joins",
     statement_en="Write what this code prints, one line per print. Mind which string is the separator and which is the list.",
     hints_en=["The separator is the string before .join; the pieces come from the iterable inside the brackets."],

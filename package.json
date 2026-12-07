@@ -1,6 +1,6 @@
 {
   "name": "python-phoenix",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Offline PWA for rebuilding hands-on Python skills for live-coding interviews. Code runs in the browser on Pyodide; tests run on Node's built-in runner; the content gate runs on CPython.",

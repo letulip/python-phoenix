@@ -37,6 +37,11 @@
   EXAMPLES; the gate validates every variant. A rewrite drill's tests must assert the idiom structurally (no `range` call, a
   `Slice` node, `join` used, no `If` ...). A predict drill's SNIPPET must print deterministically: no iteration over sets
   of strings, no dict order tricks; the gate runs it and stores the output as the answer.
+- Every gym drill declares `core=[...]` in META: the ids from `content/src/gym/_core.py` it makes you type or predict,
+  `[]` for an idiom-only drill. A drill that replaces a tool does not train it. The gate keeps every core tool at
+  `CORE_MIN_DRILLS` (3) drills or more; removing a drill that drops a tool below that fails the build.
+- Teaching code (levels, explanations, examples) holds one idea per line: name intermediate steps and small helpers
+  instead of packing calls into one expression. Rare standard-library tools are a remark after the readable solution.
 - Every task/refactor exercise carries `LEVELS`: a middle and a senior solution, each with a short reasoning in both
   languages (`middle.code` may be omitted and then equals `SOLUTION`). The gate runs both codes against the hidden
   tests and the examples; drills carry no levels. The senior note says what the code does not decide, not only what it does.

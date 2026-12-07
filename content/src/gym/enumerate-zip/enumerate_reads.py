@@ -2,6 +2,7 @@ META = dict(
     id="gym.enumerate-zip.enumerate-reads", type="predict", order=30,
     difficulty=1, minutes=1, world="neutral",
     concepts=["enumerate", "zip"],
+    core=['enumerate', 'zip'],
     title="Read enumerate and zip",
     statement_en="Write what this code prints. The last line is a list of tuples; mind how many pairs zip produces.",
     hints_en=["enumerate yields (number, item) starting at start; zip stops at the shorter input."],

@@ -79,3 +79,18 @@ test("every module has four tasks and one refactor", () => {
     assert.equal(types.filter((t) => t === "refactor").length, 1, `${mod.id} refactors`);
   }
 });
+
+test("every core tool is trained by at least three drills, and every tag names a core tool", () => {
+  const core = content.gym.core;
+  assert.ok(core.length >= 30, `core has ${core.length} tools`);
+  const ids = new Set(core.map((t) => t.id));
+  for (const tool of core) {
+    assert.ok(tool.drills.length >= 3, `${tool.id} is trained by ${tool.drills.length} drills`);
+    for (const id of tool.drills) assert.ok(content.tasks[id].core.includes(tool.id), `${id} does not list ${tool.id}`);
+  }
+  for (const [id, task] of Object.entries(content.tasks)) {
+    assert.ok(Array.isArray(task.core), `${id} lacks core`);
+    for (const tool of task.core) assert.ok(ids.has(tool), `${id} names unknown core tool ${tool}`);
+    if (!task.idiom) assert.equal(task.core.length, 0, `${id} is a course exercise`);
+  }
+});

@@ -2,6 +2,7 @@ META = dict(
     id="gym.guards.flag-loop-all", type="rewrite", order=30,
     difficulty=1, minutes=1, world="tennis",
     concepts=["any-all", "for-loop"],
+    core=['any-all'],
     title="A flag loop is all()",
     statement_en="@NAME@(@ARG@) starts with True and flips to False when one value fails. Rewrite it as one return with all() over a generator: no for statement and no flag may remain.",
     hints_en=["return all(x @OP@ @LIMIT@ for x in @ARG@); all of nothing is True."],

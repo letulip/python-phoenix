@@ -2,6 +2,7 @@ META = dict(
     id="gym.truthiness.return-bool", type="rewrite", order=30,
     difficulty=1, minutes=1, world="tennis",
     concepts=["truthiness", "ternary"],
+    core=[],
     title="Return the condition",
     statement_en="@NAME@ answers True or False through an if/else. Rewrite it as a single return of the comparison itself: no if statement may remain.",
     hints_en=["A comparison already is a bool: return @A@ @OP@ @B@."],

@@ -2,6 +2,7 @@ META = dict(
     id="gym.unpacking.swap-temp", type="rewrite", order=20,
     difficulty=1, minutes=1, world="game",
     concepts=["tuple-unpacking"],
+    core=[],
     title="Swap without a temp",
     statement_en="@NAME@(@A@, @B@) swaps two values through a temporary variable. Rewrite it with one tuple assignment: no temp variable may remain, and the function keeps returning the swapped pair.",
     hints_en=["@A@, @B@ = @B@, @A@ evaluates the right side first, then assigns both names."],

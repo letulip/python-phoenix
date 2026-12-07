@@ -2,6 +2,7 @@ META = dict(
     id="gym.enumerate-zip.index-loop", type="rewrite", order=10,
     difficulty=1, minutes=1, world="game",
     concepts=["enumerate", "range"],
+    core=['enumerate'],
     title="Numbers without range(len())",
     statement_en="@NAME@(@ARG@) numbers the items from 1 through range(len(...)) and indexing. Rewrite it with enumerate: no range() and no indexing may remain.",
     hints_en=["for number, item in enumerate(@ARG@, start=1): gives both the running number and the item."],

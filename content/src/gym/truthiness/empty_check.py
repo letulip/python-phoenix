@@ -2,6 +2,7 @@ META = dict(
     id="gym.truthiness.empty-check", type="rewrite", order=10,
     difficulty=1, minutes=1, world="game",
     concepts=["truthiness", "len"],
+    core=[],
     title="Empty means falsy",
     statement_en="@NAME@(@ARG@) checks emptiness with len(...) == 0. Rewrite the check with truthiness: no len() call may remain.",
     hints_en=["An empty list, string or dict is falsy, so 'if not @ARG@:' is the whole check."],

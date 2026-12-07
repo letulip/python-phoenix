@@ -2,6 +2,7 @@ META = dict(
     id="gym.comprehensions.sum-loop", type="rewrite", order=40,
     difficulty=1, minutes=1, world="shorts",
     concepts=["sum", "comprehension-if"],
+    core=['sum'],
     title="sum over a generator",
     statement_en="@NAME@(@ARG@) adds up one field of every record with an accumulator loop. Rewrite it as sum over a generator expression: no for statement and no accumulator may remain.",
     hints_en=["sum(item['@KEY@'] for item in @ARG@) is the whole return value; sum of nothing is 0."],

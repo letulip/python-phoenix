@@ -2,6 +2,7 @@ META = dict(
     id="gym.comprehensions.dict-build", type="rewrite", order=30,
     difficulty=2, minutes=1, world="tennis",
     concepts=["dict-comprehension"],
+    core=[],
     title="Build a dict with a comprehension",
     statement_en="@NAME@(pairs) builds a dict from (key, value) pairs, computing each stored value, with a loop. Rewrite it as one dict comprehension: no for statement may remain.",
     hints_en=["{key: @EXPR@ for key, value in pairs} is the whole return value."],

@@ -13,7 +13,7 @@ import { renderSettings } from "./src/ui/screens/settings.js";
 import { renderDiagnostic } from "./src/ui/screens/diagnostic.js";
 import { renderGym } from "./src/ui/screens/gym.js";
 
-export const APP_VERSION = "0.2.0";
+export const APP_VERSION = "0.3.0";
 export const DEFAULT_SETTINGS = { lang: "ru", sessionMinutes: 30, pasteInLesson: true, coderpad: false, closeBrackets: true, theme: "auto" };
 
 function createBus() {

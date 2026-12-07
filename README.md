@@ -4,7 +4,7 @@ A browser-only training stand for rebuilding hands-on Python before live-coding 
 hand (pasting is blocked in drills), the code runs in a real CPython 3.14 inside the browser (Pyodide in a Web Worker),
 hidden tests decide, and every attempt is logged to a JSON export that can be analysed later.
 
-Wave 1 ships the engine and Act I of the storyline: six L0 modules, 60 exercises (30 drills, 30 tasks and refactors, each task with a middle and a senior solution), about 259 minutes of practice. Wave 2 adds the idiom gym: 8 families, 41 short drills with 123 data variants and spaced repetition.
+Wave 1 ships the engine and Act I of the storyline: six L0 modules, 60 exercises (30 drills, 30 tasks and refactors, each task with a middle and a senior solution), about 259 minutes of practice. Wave 2 adds the idiom gym with spaced repetition. Wave 3 makes it cover the core: 33 tools a live-coding interview leans on, each trained by at least three drills; 17 families, 100 drills, 300 data variants.
 
 ## Using it
 
@@ -37,6 +37,14 @@ it prints). Every drill carries data variants that rotate with each attempt, and
 a pass moves it one box up (1, 2, 4, 7, 14, 30 days), a miss drops it to box 0 and brings it back tomorrow. After each
 drill the idiom's rule and interview phrase are shown. The progress screen has a per-family table, and the export
 carries the boxes (`srs`) and the rounds (`gymRounds`).
+
+The core (`content/src/gym/_core.py`) lists the 33 tools to make automatic: built-ins (`len`, `range`, `enumerate`, `zip`,
+`sorted`/`min`/`max` with `key`, `sum`, `any`/`all`, `isinstance`), string methods (`split`, `join`, `strip`, case,
+`replace`, `startswith`/`endswith`, `in`/`find`, `isdigit`/`isalpha`/`isalnum`, f-string specs), lists and slices
+(`append`, `pop`, `extend`, `in`, `a[i:j]`, `a[::-1]`, `a[-1]`), dicts and sets (`get`, `setdefault`, `items`, set
+operators) and the library (`Counter`, `defaultdict`, `deque`, `heapq`). Every drill names the tools it trains, the
+gate keeps each tool at three drills or more, and the gym screen shows one chip per tool: grey when unseen, orange in
+progress, green once three different drills for it have reached box 3. A chip opens a round of that tool only.
 
 ## Repository layout
 

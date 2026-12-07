@@ -2,6 +2,7 @@ META = dict(
     id="gym.join.join-shapes", type="retype", order=50,
     difficulty=1, minutes=2, world="neutral",
     concepts=["split-join", "f-string", "str-case"],
+    core=['join', 'case'],
     title="Four shapes of join",
     statement_en="Retype the snippet: a space join, a comma join, a newline join over an f-string generator, and an empty join of first letters.",
     hints_en=["Every line is separator.join(iterable); the generator inside the last two needs no extra brackets."],

@@ -55,5 +55,11 @@
   "key-error": {"en": "KeyError", "ru": "KeyError"},
   "index-error": {"en": "IndexError", "ru": "IndexError"},
   "setdefault": {"en": "dict.setdefault", "ru": "dict.setdefault"},
-  "eafp-lbyl": {"en": "ask forgiveness vs look before you leap", "ru": "try/except против проверки заранее"}
+  "eafp-lbyl": {"en": "ask forgiveness vs look before you leap", "ru": "try/except против проверки заранее"},
+  "isinstance": {"en": "isinstance()", "ru": "isinstance()"},
+  "set-ops": {"en": "set operations", "ru": "операции над множествами"},
+  "counter": {"en": "collections.Counter", "ru": "collections.Counter"},
+  "defaultdict": {"en": "collections.defaultdict", "ru": "collections.defaultdict"},
+  "deque": {"en": "collections.deque", "ru": "collections.deque"},
+  "heapq": {"en": "heapq", "ru": "heapq"}
 }

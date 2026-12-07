@@ -2,6 +2,7 @@ META = dict(
     id="gym.unpacking.unpack-reads", type="predict", order=40,
     difficulty=1, minutes=1, world="neutral",
     concepts=["tuple-unpacking", "star-args"],
+    core=[],
     title="Read three unpackings",
     statement_en="Write what this code prints, one line per print. The second line prints a value, a list and a value separated by spaces.",
     hints_en=["The swap happens before the first print; *middle collects a list, possibly empty; the loop unpacks each pair."],

@@ -2,6 +2,7 @@ META = dict(
     id="gym.dict-tools.dict-reads", type="predict", order=50,
     difficulty=2, minutes=2, world="game",
     concepts=["dict-get", "setdefault", "dict-basics"],
+    core=['dict-get', 'setdefault', 'items'],
     title="Read get and setdefault",
     statement_en="Write what this code prints, one line per print. The last line is a sorted list of (key, value) tuples.",
     hints_en=["get never adds a key; setdefault adds it and returns the stored value; the third line creates or increments."],

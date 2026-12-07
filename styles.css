@@ -227,3 +227,16 @@ dialog.overlay::backdrop { background: rgba(0, 0, 0, .45); }
 .rule-box h4 { margin-top: 0; } .rule-box .rule-title { font-weight: 650; margin-bottom: .3em; } .rule-box p { margin-bottom: .4em; } .rule-box .quote { font-style: italic; margin: 0; }
 .badge.type-rewrite { background: #e2f3dc; color: #2d6b2a; } .badge.type-predict { background: #fbeccc; color: #7a5410; }
 .gym-card { border-color: var(--ok); }
+
+/* core tools */
+.core .core-group { margin-top: 10px; }
+.core .core-group h4 { margin: 0 0 6px; }
+.core-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tool-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-sunk); color: var(--fg); font-size: .85rem; }
+.tool-chip:hover { text-decoration: none; border-color: var(--accent); }
+.tool-chip code { background: none; padding: 0; font-size: .85rem; }
+.tool-chip .tool-score { color: var(--fg-muted); font-variant-numeric: tabular-nums; font-size: .78rem; }
+.tool-chip.status-learning { background: var(--accent-soft); border-color: var(--accent); }
+.tool-chip.status-auto { background: var(--ok-soft); border-color: var(--ok); }
+.tool-chip.status-auto .tool-score { color: var(--ok); }
+.chip.core-tag { font-family: var(--mono); font-size: .75rem; }

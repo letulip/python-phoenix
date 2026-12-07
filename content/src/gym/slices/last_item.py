@@ -2,6 +2,7 @@ META = dict(
     id="gym.slices.last-item", type="rewrite", order=10,
     difficulty=1, minutes=1, world="neutral",
     concepts=["list-index", "slicing"],
+    core=['last-index'],
     title="The last item",
     statement_en="last(items) works, but it computes the index of the last element by hand. Rewrite it with a negative index: no len() call may remain.",
     hints_en=["Negative indexes count from the end: items[-1] is the last element, items[-2] the one before it."],

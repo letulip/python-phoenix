@@ -2,6 +2,7 @@ META = dict(
     id="gym.truthiness.none-compare", type="rewrite", order=20,
     difficulty=1, minutes=1, world="everyday",
     concepts=["none-check"],
+    core=[],
     title="is None, not == None",
     statement_en="@NAME@(@ARG@) compares with None using ==. Rewrite the comparison with 'is'. Behaviour must not change: 0 and '' are real values here, only None gets the default.",
     hints_en=["None is a single object, so the check is '@ARG@ is None'. Do not switch to 'if not @ARG@': that would also catch 0 and ''."],

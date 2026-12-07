@@ -62,6 +62,7 @@ export async function renderTask(ctx, root, param, query) {
       h("span", { class: "chip" }, `${WORLD_ICON[task.world] || ""} ${task.world}`),
       module ? h("span", { class: "chip muted" }, pick(module, "title")) : null,
       family ? h("span", { class: "chip muted" }, pick(family, "title")) : null,
+      (task.core || []).map((id) => { const tool = content.gym?.core?.find((x) => x.id === id); return tool ? h("span", { class: "chip core-tag", title: pick(tool, "use") }, tool.title) : null; }),
       task.variants?.length > 1 ? h("span", { class: "chip muted" }, t("gym.step.variant", { n: variantIndex + 1 })) : null,
       module && !isDiagnostic ? h("button", { class: "btn btn-ghost small card-btn", type: "button", title: pick(module, "title"), onclick: openCard }, `📖 ${t("task.card")}`) : null,
       timerEl),

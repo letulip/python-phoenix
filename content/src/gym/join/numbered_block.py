@@ -2,6 +2,7 @@ META = dict(
     id="gym.join.numbered-block", type="rewrite", order=20,
     difficulty=2, minutes=2, world="everyday",
     concepts=["split-join", "f-string", "enumerate"],
+    core=['join', 'enumerate'],
     title="Numbered lines without + and rstrip",
     statement_en="@NAME@(@ARG@) builds a numbered block by adding strings together and then strips the last newline. Rewrite it with an f-string per line, enumerate for the numbers and '\\n'.join for the block: no + on strings, no += and no rstrip may remain.",
     hints_en=["'\\n'.join(f'{number}. {item}' for number, item in enumerate(@ARG@, start=1)) is the whole body."],

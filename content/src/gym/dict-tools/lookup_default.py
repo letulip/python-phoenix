@@ -2,6 +2,7 @@ META = dict(
     id="gym.dict-tools.lookup-default", type="rewrite", order=30,
     difficulty=1, minutes=1, world="bybit",
     concepts=["dict-get", "in-operator"],
+    core=['dict-get'],
     title="Lookup with a default",
     statement_en="@NAME@(@ARG@, @KEY@) checks 'in' and then indexes, or returns a default. Rewrite the body as one return with dict.get: no if statement and no indexing may remain.",
     hints_en=["@ARG@.get(@KEY@, @DEFAULT@) is the whole body: the value when the key exists, @DEFAULT@ otherwise."],

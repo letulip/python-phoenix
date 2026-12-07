@@ -2,6 +2,7 @@ META = dict(
     id="gym.enumerate-zip.dict-from-zip", type="cloze", order=40,
     difficulty=1, minutes=1, world="everyday",
     concepts=["zip", "dict-basics"],
+    core=['zip'],
     title="A dict from two lists",
     statement_en="Fill in the built-in that pairs the keys with the values so that dict() can build the table.",
     hints_en=["zip(keys, values) yields (key, value) pairs, which is exactly what dict() wants."],

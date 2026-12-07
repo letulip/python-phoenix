@@ -2,7 +2,7 @@ import { h } from "../dom.js";
 import { buildHash } from "../router.js";
 import { computeModuleStatuses, computeStreak, todayKey, buildSession, seededRandom, sessionMinutes, sortedModules } from "../../core/progress.js";
 import { loadSession, loadCardsSeen, loadSrs, loadRound } from "../../core/state.js";
-import { gymCounts, ROUND_SIZE } from "../../core/srs.js";
+import { gymCounts, coreCounts, ROUND_SIZE } from "../../core/srs.js";
 
 export async function renderHome(ctx, root) {
   const { t, pick, content } = ctx;
@@ -58,12 +58,15 @@ export async function renderHome(ctx, root) {
   root.append(sessionCard);
 
   if (content.gym?.families?.length) {
-    const counts = gymCounts(content, await loadSrs(ctx.store), date);
+    const srsNow = await loadSrs(ctx.store);
+    const counts = gymCounts(content, srsNow, date);
+    const core = coreCounts(content, srsNow, date);
     const round = await loadRound(ctx.store);
     const pending = !!round && round.steps.some((s) => s.status === "pending");
     root.append(h("section", { class: "card gym-card" },
       h("h2", {}, t("home.gym.title")),
       h("p", {}, t("home.gym.text", { due: counts.due + counts.fresh, mastered: counts.mastered, total: counts.total })),
+      core.total ? h("p", { class: "muted" }, t("home.gym.core", { auto: core.auto, total: core.total })) : null,
       h("div", { class: "row" },
         h("a", { class: "btn btn-primary", href: "#/gym/round" }, pending ? t("gym.round.continue") : t("gym.round.start", { n: ROUND_SIZE })),
         h("a", { class: "btn btn-ghost", href: "#/gym" }, t("home.gym.open")))));

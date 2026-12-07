@@ -2,6 +2,7 @@ META = dict(
     id="gym.join.join-generator", type="cloze", order=40,
     difficulty=1, minutes=1, world="shorts",
     concepts=["split-join", "f-string"],
+    core=['join', 'items'],
     title="Join a generator",
     statement_en="Fill in the separator so that the settings come out as 'key=value' pairs separated by a comma and a space, sorted by key.",
     hints_en=["The blank is the separator string: a comma followed by a space, in quotes."],

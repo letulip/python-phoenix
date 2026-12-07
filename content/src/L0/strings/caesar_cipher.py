@@ -91,20 +91,26 @@ LEVELS = dict(
         code='''
 import string
 
+def rotate(alphabet, k):
+    """The same letters started k places later: rotate("abcd", 1) == "bcda"."""
+    return alphabet[k:] + alphabet[:k]
+
 def caesar(text, k):
     """Shift ASCII letters by k, keeping case; everything else passes through."""
     k %= 26
     lower, upper = string.ascii_lowercase, string.ascii_uppercase
-    table = str.maketrans(lower + upper, lower[k:] + lower[:k] + upper[k:] + upper[:k])
+    table = str.maketrans(lower + upper, rotate(lower, k) + rotate(upper, k))
     return text.translate(table)
 ''',
         note_en=("Builds the shifted alphabet once and lets str.translate do the work in C: no per-character branching, "
-                 "no ord/chr, and case handling falls out of the two alphabets. k %= 26 up front covers negative and "
-                 "oversized shifts in one line. A senior notes the table could be cached per k and that the loop "
-                 "version is what you write on a whiteboard when translate is not in your head."),
+                 "no ord/chr, and case handling falls out of the two alphabets. The rotation has a name, so the table line "
+                 "reads as a sentence: every letter maps to the same alphabet started k letters later. k %= 26 up front "
+                 "covers negative and oversized shifts in one line. A senior notes the table could be cached per k and that "
+                 "the loop version is what you write on a whiteboard when translate is not in your head."),
         note_ru=("Сдвинутый алфавит строится один раз, а работу делает str.translate на C: без ветвления по символам, без "
-                 "ord/chr, а регистр получается сам из двух алфавитов. k %= 26 в начале одной строкой закрывает "
-                 "отрицательные и большие сдвиги. Сеньор заметит, что таблицу можно кэшировать по k, а версия с циклом – "
-                 "то, что пишут на доске, когда translate не вспомнился."),
+                 "ord/chr, а регистр получается сам из двух алфавитов. У поворота есть имя, поэтому строка с таблицей "
+                 "читается как фраза: каждая буква переходит в тот же алфавит, начатый на k букв позже. k %= 26 в начале "
+                 "одной строкой закрывает отрицательные и большие сдвиги. Сеньор заметит, что таблицу можно кэшировать по k, "
+                 "а версия с циклом – то, что пишут на доске, когда translate не вспомнился."),
     ),
 )
