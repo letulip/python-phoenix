@@ -2,6 +2,7 @@ META = dict(
     id="gym.unpacking.star-call", type="cloze", order=50,
     difficulty=1, minutes=1, world="everyday",
     concepts=["star-args", "tuple-unpacking"],
+    core=['sum'],
     title="Spread a list into arguments",
     statement_en="Fill in the two blanks: print the parts as separate arguments, then pass the values to total as separate arguments. Both blanks are the same single character.",
     hints_en=["A star before a list in a call spreads it: print(*parts) and total(*values)."],

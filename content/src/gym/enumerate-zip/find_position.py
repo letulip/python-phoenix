@@ -2,6 +2,7 @@ META = dict(
     id="gym.enumerate-zip.find-position", type="rewrite", order=50,
     difficulty=1, minutes=1, world="game",
     concepts=["enumerate", "for-loop"],
+    core=['enumerate'],
     title="Position without a hand counter",
     statement_en="@NAME@(@ARG@, target) keeps a counter that it bumps on every iteration. Rewrite it with enumerate so the position comes from the loop itself: no counter variable and no += may remain. Return -1 when the target is absent.",
     hints_en=["for position, item in enumerate(@ARG@): then return position on a match; return -1 after the loop."],

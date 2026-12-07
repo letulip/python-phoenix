@@ -1,7 +1,7 @@
 /* Python Phoenix service worker.
  * Same-origin files: network first, cache fallback (so deploys show up on the next load, and the
  * app still opens offline). Pyodide from the CDN: cache first (15 MB that never changes per version). */
-const VERSION = "0.2.0";
+const VERSION = "0.3.0";
 const SHELL_CACHE = `pp-shell-${VERSION}`;
 const PYODIDE_CACHE = "pp-pyodide-314.0.7";
 const CDN_PREFIX = "https://cdn.jsdelivr.net/pyodide/";

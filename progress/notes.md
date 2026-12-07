@@ -40,3 +40,17 @@ EAFP, f-string specs, string methods) is the next step once the owner has traine
 4. Version 0.2.0 (sw.js, app.js, package.json): wave 2 shipped to main under 0.1.0.
 5. A literal "null" showed after printed output (since wave 1) and at the top of every course-task outcome (since
    wave 2): a DOM append received null where it expected an element. Both spots fixed.
+
+## 2026-12-07 · wave 3: the core (feat/wave-3)
+
+1. The owner found the caesar senior solution unreadable (`str.maketrans(lower + upper, lower[k:] + lower[:k] + ...)`).
+   A density count over all 30 senior solutions put it first (9 operations in one line), then censor (7) and slugify (6).
+   All three were rewritten one idea per line: a named `rotate`, a named `mask`, named steps in slugify; the notes keep
+   their wording and say why. Rule in CLAUDE.md.
+2. The owner asked to drill the ~30 core tools until they are automatic. The core is now a catalog of 33 tools
+   (`content/src/gym/_core.py`); every drill names what it trains, and the gate keeps each tool at three drills or more.
+   Nine new families (built-ins, two string families, f-strings, sorting, lists, sets, Counter/defaultdict, deque/heapq)
+   and one setdefault drill: 100 drills, 300 data variants. The gym screen shows a chip per tool (grey, orange, green at
+   three mastered drills) and a chip opens a round of that tool only; the home card shows how many tools are automatic.
+3. Version 0.3.0.
+

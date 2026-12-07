@@ -2,6 +2,7 @@ META = dict(
     id="gym.comprehensions.comprehension-reads", type="predict", order=50,
     difficulty=2, minutes=2, world="neutral",
     concepts=["list-comprehension", "dict-comprehension", "sum", "any-all"],
+    core=['sum', 'any-all', 'slice'],
     title="Read four comprehensions",
     statement_en="Write what this code prints, one line per print. The last print shows two values separated by a space.",
     hints_en=["'if n % 2' keeps odd numbers (1 is truthy); the dict comprehension maps n to n squared; any/all over a generator give booleans."],

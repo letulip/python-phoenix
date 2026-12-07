@@ -2,6 +2,7 @@ META = dict(
     id="gym.comprehensions.transform-append", type="rewrite", order=20,
     difficulty=1, minutes=1, world="shorts",
     concepts=["list-comprehension", "str-methods"],
+    core=['case', 'strip'],
     title="Transform with a comprehension",
     statement_en="@NAME@(@ARG@) applies one string method to every item with a loop and append. Rewrite it as one list comprehension: no for statement may remain.",
     hints_en=["[w.@METHOD@() for w in @ARG@] is the whole return value."],

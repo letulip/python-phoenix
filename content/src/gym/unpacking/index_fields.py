@@ -2,6 +2,7 @@ META = dict(
     id="gym.unpacking.index-fields", type="rewrite", order=10,
     difficulty=1, minutes=1, world="tennis",
     concepts=["tuple-unpacking", "list-index"],
+    core=[],
     title="Name the fields",
     statement_en="@NAME@(@ARG@) reads the two fields of a pair through [0] and [1]. Rewrite it with tuple unpacking so both parts get names in one line: no indexing may remain.",
     hints_en=["@A@, @B@ = @ARG@ replaces both index lines."],

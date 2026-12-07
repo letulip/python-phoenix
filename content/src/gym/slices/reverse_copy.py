@@ -2,6 +2,7 @@ META = dict(
     id="gym.slices.reverse-copy", type="rewrite", order=14,
     difficulty=1, minutes=1, world="neutral",
     concepts=["slicing", "list-index"],
+    core=['reverse-slice'],
     title="Backwards copy",
     statement_en="@NAME@(@ARG@) builds the reversed list with a counting-down range. Rewrite it as one slice with a negative step: no loop and no range() may remain, and the input must stay untouched.",
     hints_en=["@ARG@[::-1] walks the whole list with step -1 and returns a new list."],

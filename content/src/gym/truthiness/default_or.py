@@ -2,6 +2,7 @@ META = dict(
     id="gym.truthiness.default-or", type="cloze", order=50,
     difficulty=1, minutes=1, world="game",
     concepts=["truthiness", "ternary"],
+    core=[],
     title="A default with or",
     statement_en="Fill in the operator so that an empty or missing name falls back to '@DEFAULT@'. The blank is a single keyword.",
     hints_en=["'x or y' gives x when x is truthy and y otherwise. An empty string and None are both falsy."],

@@ -2,6 +2,7 @@ META = dict(
     id="gym.truthiness.truthy-reads", type="predict", order=40,
     difficulty=1, minutes=1, world="neutral",
     concepts=["truthiness"],
+    core=[],
     title="Truthy or falsy?",
     statement_en="For each value the loop prints its repr and the word truthy or falsy. Write the output, one line per value.",
     hints_en=["Falsy: None, 0, 0.0, '', empty list/dict/tuple/set. Everything else is truthy, including '0', ' ' and [0]."],

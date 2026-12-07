@@ -2,6 +2,7 @@ META = dict(
     id="gym.guards.any-all-reads", type="predict", order=50,
     difficulty=1, minutes=1, world="tennis",
     concepts=["any-all", "ternary"],
+    core=['any-all'],
     title="Read any, all and a conditional",
     statement_en="Write what this code prints, one line per print. Two booleans on a line are separated by a space.",
     hints_en=["any([]) is False and all([]) is True; the conditional expression picks one of the two words."],

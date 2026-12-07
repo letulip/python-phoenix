@@ -2,6 +2,7 @@ META = dict(
     id="gym.comprehensions.filter-append", type="rewrite", order=10,
     difficulty=1, minutes=1, world="tennis",
     concepts=["list-comprehension", "comprehension-if"],
+    core=[],
     title="Filter with a comprehension",
     statement_en="@NAME@(@ARG@) keeps the values that pass a test, with a loop and append. Rewrite it as one list comprehension: no for statement may remain.",
     hints_en=["[x for x in @ARG@ if x @OP@ @LIMIT@] is the whole return value."],

@@ -2,6 +2,7 @@ META = dict(
     id="gym.enumerate-zip.parallel-lists", type="rewrite", order=20,
     difficulty=1, minutes=2, world="everyday",
     concepts=["zip", "sum", "range"],
+    core=['zip', 'sum'],
     title="Two lists side by side",
     statement_en="@NAME@(@A@, @B@) multiplies two lists position by position through a shared index. Rewrite it with zip: no range() and no indexing may remain.",
     hints_en=["zip(@A@, @B@) yields pairs; sum(x * y for x, y in zip(@A@, @B@)) is the whole body."],

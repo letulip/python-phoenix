@@ -2,6 +2,7 @@ META = dict(
     id="gym.slices.slice-reads", type="predict", order=20,
     difficulty=1, minutes=2, world="neutral",
     concepts=["slicing", "list-index"],
+    core=['slice', 'reverse-slice'],
     title="Read three slices",
     statement_en="Write exactly what this code prints, one line per print. Lists print with square brackets and single quotes around strings.",
     hints_en=["start:stop:step – the stop index is excluded, a negative start counts from the end, a negative step walks backwards."],

@@ -2,6 +2,7 @@ META = dict(
     id="gym.guards.if-else-assign", type="rewrite", order=40,
     difficulty=1, minutes=1, world="everyday",
     concepts=["ternary"],
+    core=[],
     title="One value, two branches",
     statement_en="@NAME@(@ARG@) picks one of two strings through an if/else that assigns a variable. Rewrite it as a single return with a conditional expression: no if statement may remain.",
     hints_en=['return "@A@" if @COND@ else "@B@" is the whole body.'],

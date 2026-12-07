@@ -2,6 +2,7 @@ META = dict(
     id="gym.unpacking.head-tail", type="rewrite", order=30,
     difficulty=1, minutes=1, world="game",
     concepts=["tuple-unpacking", "star-args", "list-index"],
+    core=[],
     title="Head and tail with a star",
     statement_en="@NAME@(@ARG@) takes the first item with [0] and the rest with [1:]. Rewrite it with star unpacking in one line: no indexing and no slicing may remain.",
     hints_en=["first, *rest = @ARG@ puts the first item in first and everything else, as a list, in rest."],

@@ -77,16 +77,21 @@ LEVELS = dict(
         code='''
 def slugify(title):
     """URL slug: lowercase words joined by single dashes, symbols dropped."""
-    words = "".join(ch if ch.isalnum() else " " for ch in title.lower()).split()
+    kept = [ch if ch.isalnum() else " " for ch in title.lower()]   # every symbol becomes a space
+    words = "".join(kept).split()                                   # split() drops the empty runs
     return "-".join(words)
 ''',
-        note_en=("The same four steps in two lines, each line one idea: normalise into words, join with dashes. A senior "
-                 "then talks about what the code does not decide yet: isalnum keeps Cyrillic and accents, so ask whether "
-                 "the slug must be ASCII (unicodedata.normalize plus an encode is the next step) and whether a maximum "
-                 "length applies. Those questions are the senior part; the code is just the start."),
-        note_ru=("Те же четыре шага в двух строках, по одной идее на строку: нормализовать в слова, склеить дефисами. Дальше "
-                 "сеньор говорит о том, чего код ещё не решает: isalnum оставляет кириллицу и акценты, так что спроси, нужен "
-                 "ли slug только из ASCII (следующий шаг – unicodedata.normalize плюс encode) и есть ли предел длины. Эти "
-                 "вопросы и есть сеньорская часть; код лишь начало."),
+        note_en=("The same four steps, one per line, each named by what it holds: characters kept, words, slug. The two "
+                 "comments say the only non-obvious facts, that symbols turn into spaces and that split() without an "
+                 "argument swallows the runs of them. A senior then talks about what the code does not decide yet: isalnum "
+                 "keeps Cyrillic and accents, so ask whether the slug must be ASCII (unicodedata.normalize plus an encode "
+                 "is the next step) and whether a maximum length applies. Those questions are the senior part; the code is "
+                 "just the start."),
+        note_ru=("Те же четыре шага, по одному на строку, и у каждого имя по тому, что в нём лежит: оставленные символы, "
+                 "слова, slug. Два комментария говорят единственные неочевидные вещи: символы превращаются в пробелы, а "
+                 "split() без аргумента проглатывает их серии. Дальше сеньор говорит о том, чего код ещё не решает: isalnum "
+                 "оставляет кириллицу и акценты, так что спроси, нужен ли slug только из ASCII (следующий шаг – "
+                 "unicodedata.normalize плюс encode) и есть ли предел длины. Эти вопросы и есть сеньорская часть; код лишь "
+                 "начало."),
     ),
 )

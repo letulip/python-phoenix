@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { INTERVALS, MAX_BOX, addDays, nextState, pickVariant, buildRound, familySummary, gymCounts, mergeSrs } from "../src/core/srs.js";
+import { INTERVALS, MAX_BOX, addDays, nextState, pickVariant, buildRound, familySummary, gymCounts, mergeSrs, toolSummary, coreCounts } from "../src/core/srs.js";
 
 function drill(id, order, variants = 1) {
   return { id, type: "rewrite", minutes: 1, order, variants: Array.from({ length: variants }, () => ({})) };
@@ -100,4 +100,34 @@ test("merging srs maps keeps the later attempt per drill", () => {
   const merged = mergeSrs(local, imported);
   assert.deepEqual([merged.x.box, merged.y.box, merged.z.box], [2, 2, 1]);
   assert.deepEqual(mergeSrs(local, local), local);
+});
+
+const withCore = {
+  ...content,
+  tasks: Object.fromEntries(Object.entries(content.tasks).map(([id, t]) => [id, { ...t, core: id.startsWith("gym.a") ? ["split"] : id === "gym.b.1" ? ["split", "join"] : ["join"] }])),
+  gym: { ...content.gym, core: [
+    { id: "split", group: "strings", drills: ["gym.a.1", "gym.a.2", "gym.a.3", "gym.b.1"] },
+    { id: "join", group: "strings", drills: ["gym.b.1", "gym.b.2", "gym.b.3", "gym.c.1"] },
+    { id: "heapq", group: "library", drills: ["gym.c.1"] },
+  ] },
+};
+
+test("a tool round only takes drills that train the tool", () => {
+  const round = buildRound({ content: withCore, srs: {}, today: TODAY, toolId: "split" });
+  assert.deepEqual(round.steps.map((s) => s.id).sort(), ["gym.a.1", "gym.a.2", "gym.a.3", "gym.b.1"]);
+  assert.equal(round.toolId, "split");
+});
+
+test("a tool turns automatic once three of its drills are mastered", () => {
+  const mastered = { box: 3, due: "2026-11-20", seen: 3 };
+  const srs = { "gym.a.1": mastered, "gym.a.2": mastered, "gym.b.1": { box: 1, due: "2026-11-08", seen: 1 } };
+  const byId = Object.fromEntries(toolSummary(withCore, srs, TODAY).map((t) => [t.id, t]));
+  assert.equal(byId.split.status, "learning", "two of the needed three are mastered");
+  srs["gym.a.3"] = mastered;
+  const again = Object.fromEntries(toolSummary(withCore, srs, TODAY).map((t) => [t.id, t]));
+  assert.equal(again.split.status, "auto");
+  assert.equal(again.join.status, "learning");
+  assert.equal(again.heapq.status, "new");
+  assert.equal(again.heapq.needed, 1, "a tool with one drill needs only that one");
+  assert.deepEqual(coreCounts(withCore, srs, TODAY), { total: 3, auto: 1, learning: 1 });
 });

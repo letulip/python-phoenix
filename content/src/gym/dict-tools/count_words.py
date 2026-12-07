@@ -2,6 +2,7 @@ META = dict(
     id="gym.dict-tools.count-words", type="rewrite", order=10,
     difficulty=1, minutes=1, world="shorts",
     concepts=["dict-get", "dict-basics"],
+    core=['dict-get'],
     title="Count without the key dance",
     statement_en="@NAME@(@ARG@) counts occurrences with 'if key in counts ... else ...'. Rewrite the loop body as one line with dict.get: no if statement may remain.",
     hints_en=["counts[item] = counts.get(item, 0) + 1 handles a new key and a known key alike."],

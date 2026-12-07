@@ -2,6 +2,7 @@ META = dict(
     id="gym.dict-tools.items-loop", type="rewrite", order=40,
     difficulty=1, minutes=1, world="everyday",
     concepts=["dict-basics"],
+    core=['items'],
     title="Walk the pairs with items()",
     statement_en="@NAME@(@ARG@) loops over the keys and indexes the dict for every value. Rewrite the loop over @ARG@.items() with the pair unpacked in the for line: no indexing may remain.",
     hints_en=["for key, value in @ARG@.items(): gives both at once."],

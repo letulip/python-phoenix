@@ -2,6 +2,7 @@ META = dict(
     id="gym.join.csv-line", type="rewrite", order=10,
     difficulty=1, minutes=1, world="bybit",
     concepts=["split-join", "for-loop"],
+    core=['join'],
     title="Comma line without the trailing cut",
     statement_en="@NAME@(@ARG@) glues the values with commas and then chops the last comma off. Rewrite it with ','.join over the string forms of the values: no += and no slicing may remain.",
     hints_en=["','.join(str(value) for value in @ARG@) puts commas only between the values."],

@@ -2,6 +2,7 @@ META = dict(
     id="gym.slices.all-but-last", type="rewrite", order=12,
     difficulty=1, minutes=1, world="neutral",
     concepts=["slicing", "list-index"],
+    core=['slice'],
     title="Everything but the last",
     statement_en="@NAME@(@ARG@) copies every item except the last one with an index loop. Rewrite it as a single slice: no loop and no range() may remain.",
     hints_en=["A negative stop counts from the end: @ARG@[:-1] is everything before the last item, and it is already a new list."],

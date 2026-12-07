@@ -2,6 +2,7 @@ META = dict(
     id="gym.guards.nested-ifs", type="rewrite", order=10,
     difficulty=2, minutes=2, world="game",
     concepts=["early-return"],
+    core=['dict-get'],
     title="Flatten the nested ifs",
     statement_en="@NAME@(user) answers through three nested if/else levels. Rewrite it with guard clauses: check the failing cases first, return at once, and finish with the success return. No if inside another if and no else may remain.",
     hints_en=['Order: if user is None: return ..., then if not user.get("active"): return ..., then the age check, then return "@OK@".'],

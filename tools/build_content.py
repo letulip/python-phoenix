@@ -13,6 +13,7 @@ Authoring format (one file per exercise under content/src/L<level>/<module>/):
                middle.code may be omitted: it then equals SOLUTION. Both codes must pass the tests.
 
 The idiom gym lives under content/src/gym/<family>/:
+  _core.py     GROUPS and CORE: the tools to train until the hands know them; CORE_MIN_DRILLS per tool
   _family.py   FAMILY = dict(id="gym.<family>", order, tier, title_en, title_ru, rule_en, rule_ru,
                phrase_en, concepts)
   <slug>.py    drills only (retype, cloze, rewrite, predict). A rewrite drill is a tiny refactor:
@@ -20,7 +21,7 @@ The idiom gym lives under content/src/gym/<family>/:
                SNIPPET (code that prints); the gate runs it and stores the output as the answer.
                Drills may define VARIANTS = [dict(KEY=value, ...), ...]: every @KEY@ in STARTER,
                SOLUTION, TESTS, MODEL, SNIPPET and EXAMPLES is filled per variant, and every variant
-               is validated like a full exercise.
+               is validated like a full exercise. Every drill names the core tools it trains: META core=[...].
 
 The gate runs the reference solution against the tests with the same harness the
 browser uses (src/runner/runner.py), checks that the starter does not already pass,
@@ -202,6 +203,7 @@ def build(problems: Problems):
         for e in exercises:
             e["diagnostic"] = e["id"] in diagnostic
             e["idiom"] = None
+            e["core"] = []
             tasks[e["id"]] = e
         modules.append({
             "id": mid, "level": int(m.group(1)), "order": info.get("order", 0),
@@ -218,8 +220,34 @@ def build(problems: Problems):
     return {"schema": 1, "concepts": concepts, "modules": modules, "gym": gym, "tasks": tasks}
 
 
+def load_core(problems):
+    where = str((GYM / "_core.py").relative_to(ROOT))
+    try:
+        mod = load_py(GYM / "_core.py")
+    except Exception as exc:  # noqa: BLE001
+        problems.add(where, f"failed to import: {exc!r}")
+        return [], [], 3
+    groups = list(getattr(mod, "GROUPS", []))
+    core = list(getattr(mod, "CORE", []))
+    group_ids = [g.get("id") for g in groups]
+    seen = set()
+    for tool in core:
+        tid = tool.get("id", "")
+        if not re.match(r"^[a-z0-9-]+$", tid) or tid in seen:
+            problems.add(where, f"bad or duplicate core id {tid!r}")
+        seen.add(tid)
+        if tool.get("group") not in group_ids:
+            problems.add(where, f"core tool {tid!r} has an unknown group {tool.get('group')!r}")
+        for key in ("title", "use_en", "use_ru"):
+            if not tool.get(key):
+                problems.add(where, f"core tool {tid!r} lacks {key}")
+    return groups, core, int(getattr(mod, "CORE_MIN_DRILLS", 3))
+
+
 def build_gym(concepts, runner, problems, tasks, seen_ids):
     """The idiom gym: families of drills with their own spaced repetition (see src/core/srs.js)."""
+    groups, core, core_min = load_core(problems)
+    core_ids = [t["id"] for t in core]
     families = []
     for fam_file in sorted(GYM.glob("*/_family.py")):
         where = str(fam_file.relative_to(ROOT))
@@ -268,6 +296,12 @@ def build_gym(concepts, runner, problems, tasks, seen_ids):
             seen_ids.add(entry["id"])
             entry["diagnostic"] = False
             entry["idiom"] = fid
+            if entry["core"] is None:
+                problems.add(ex_where, "META.core is missing: list the core tools the drill trains, [] for an idiom-only drill")
+            entry["core"] = entry["core"] or []
+            for tool in entry["core"]:
+                if tool not in core_ids:
+                    problems.add(ex_where, f"unknown core tool {tool!r} (see content/src/gym/_core.py)")
             tasks[entry["id"]] = entry
             drills.append(entry)
         drills.sort(key=lambda e: (e["order"], e["id"]))
@@ -281,7 +315,16 @@ def build_gym(concepts, runner, problems, tasks, seen_ids):
             "drills": [e["id"] for e in drills],
         })
     families.sort(key=lambda f: (f["tier"], f["order"], f["id"]))
-    return {"families": families}
+    drill_order = [d for f in families for d in f["drills"]]
+    core_out = []
+    for tool in core:
+        drills = [d for d in drill_order if tool["id"] in tasks[d]["core"]]
+        if len(drills) < core_min:
+            problems.add("content/src/gym/_core.py",
+                         f"core tool {tool['id']!r} is trained by {len(drills)} drill(s), needs at least {core_min}")
+        core_out.append({"id": tool["id"], "group": tool["group"], "title": tool["title"],
+                         "use_en": tool["use_en"], "use_ru": tool["use_ru"], "drills": drills})
+    return {"families": families, "groups": groups, "core": core_out}
 
 
 def _text(value, trailing=True):
@@ -482,6 +525,7 @@ def build_exercise(path, where, module_id, level, module_info, concepts, runner,
         "talk_track": list(talk), "complexity": meta.get("complexity"),
         "followups": list(meta.get("followups", [])),
         "timeout_ms": timeout_ms, "levels": levels_out,
+        "core": list(meta["core"]) if isinstance(meta.get("core"), list) else None,
         "variants": packed,
     }
     entry.update(packed[0])
@@ -582,6 +626,17 @@ def render_curriculum(data):
             for i, e in enumerate(exs, 1):
                 lines.append(f"| {i} | `{e['id']}` | {e['type']} | {e['minutes']} | {len(e['variants'])} | {e['title']} |")
             lines.append("")
+    core = data.get("gym", {}).get("core", [])
+    if core:
+        lines.append("# Core tools")
+        lines.append("")
+        lines.append("Every tool is trained by at least three gym drills, each with its data variants.")
+        lines.append("")
+        lines.append("| tool | group | drills |")
+        lines.append("|---|---|---|")
+        for tool in core:
+            lines.append(f"| `{tool['title']}` | {tool['group']} | {len(tool['drills'])} |")
+        lines.append("")
     summary = f"Total: {total_drills + total_tasks} course exercises ({total_drills} drills, {total_tasks} tasks)"
     if gym_drills:
         summary += f" plus {gym_drills} gym drills in {len(families)} idiom families"

@@ -10,6 +10,7 @@ export const INTERVALS = [1, 2, 4, 7, 14, 30]; // days until the next review, by
 export const MAX_BOX = INTERVALS.length - 1;
 export const MASTERED_BOX = 3;                  // box 3 = survived a week: counts as mastered
 export const ROUND_SIZE = 5;
+export const CORE_AUTO_DRILLS = 3;              // a core tool is automatic when this many of its drills are mastered
 
 export function addDays(dateKey, days) {
   const d = new Date(`${dateKey}T12:00:00`);
@@ -50,9 +51,10 @@ export function gymCards(content) {
  * families (tier 1 before tier 2), then the weakest of the rest. Neighbours are kept in different
  * families when that is possible.
  */
-export function buildRound({ content, srs = {}, today = todayKey(), size = ROUND_SIZE, familyId = null }) {
+export function buildRound({ content, srs = {}, today = todayKey(), size = ROUND_SIZE, familyId = null, toolId = null }) {
   const cards = gymCards(content)
     .filter((c) => !familyId || c.family.id === familyId)
+    .filter((c) => !toolId || (content.tasks[c.id]?.core || []).includes(toolId))
     .map((c) => ({ ...c, state: srs[c.id] || null, task: content.tasks[c.id] }));
   const famRank = (c) => c.family.tier * 1000 + c.family.order;
   const byOrder = (a, b) => famRank(a) - famRank(b) || a.task.order - b.task.order || a.id.localeCompare(b.id);
@@ -91,7 +93,32 @@ export function buildRound({ content, srs = {}, today = todayKey(), size = ROUND
     id: c.id, family: c.family.id, variant: pickVariant(c.state, c.task.variants?.length || 1),
     status: "pending", result: null, attemptId: null,
   }));
-  return { date: today, familyId, steps, startedAt: null, finishedAt: null };
+  return { date: today, familyId, toolId, steps, startedAt: null, finishedAt: null };
+}
+
+/**
+ * Per core tool: how many of its drills were seen, how many are mastered (box >= MASTERED_BOX) and a status for the
+ * chip: "auto" once CORE_AUTO_DRILLS different drills (or all, if fewer) are mastered, "learning" once one was seen.
+ */
+export function toolSummary(content, srs = {}, today = todayKey()) {
+  return (content.gym?.core || []).map((tool) => {
+    const states = tool.drills.map((id) => srs[id] || null);
+    const seen = states.filter(Boolean).length;
+    const mastered = states.filter((s) => s && s.box >= MASTERED_BOX).length;
+    const due = states.filter((s) => !s || (s.due && s.due <= today)).length;
+    const needed = Math.min(tool.drills.length, CORE_AUTO_DRILLS);
+    const status = needed > 0 && mastered >= needed ? "auto" : seen ? "learning" : "new";
+    return { id: tool.id, group: tool.group, total: tool.drills.length, seen, mastered, needed, due, status };
+  });
+}
+
+export function coreCounts(content, srs = {}, today = todayKey()) {
+  const summary = toolSummary(content, srs, today);
+  return {
+    total: summary.length,
+    auto: summary.filter((t) => t.status === "auto").length,
+    learning: summary.filter((t) => t.status === "learning").length,
+  };
 }
 
 /** Per-family numbers for the gym screen and the progress table. */

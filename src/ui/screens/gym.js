@@ -3,7 +3,7 @@ import { h } from "../dom.js";
 import { buildHash } from "../router.js";
 import { randomFrom } from "../i18n.js";
 import { todayKey } from "../../core/progress.js";
-import { buildRound, familySummary, gymCounts, ROUND_SIZE } from "../../core/srs.js";
+import { buildRound, familySummary, gymCounts, toolSummary, coreCounts, ROUND_SIZE } from "../../core/srs.js";
 import { loadRound, saveRound, loadSrs, archiveRound } from "../../core/state.js";
 
 export function gymStepHash(step, index) {
@@ -12,6 +12,33 @@ export function gymStepHash(step, index) {
 
 export function familyOf(content, id) {
   return (content.gym?.families || []).find((f) => f.id === id) || null;
+}
+
+export function toolOf(content, id) {
+  return (content.gym?.core || []).find((tool) => tool.id === id) || null;
+}
+
+/** The core tools as chips grouped like the cheat sheet; a chip opens a round of that tool's drills. */
+function coreSection(ctx, srs, today) {
+  const { t, pick, content } = ctx;
+  const core = content.gym?.core || [];
+  if (!core.length) return null;
+  const byId = Object.fromEntries(toolSummary(content, srs, today).map((s) => [s.id, s]));
+  const counts = coreCounts(content, srs, today);
+  return h("section", { class: "card core" },
+    h("h2", {}, t("gym.core.title", { total: counts.total })),
+    h("p", { class: "muted" }, t("gym.core.intro")),
+    h("p", {}, t("gym.core.counts", { auto: counts.auto, total: counts.total, learning: counts.learning })),
+    (content.gym.groups || []).map((group) => h("div", { class: "core-group" },
+      h("h4", {}, pick(group, "title")),
+      h("div", { class: "core-chips" }, core.filter((tool) => tool.group === group.id).map((tool) => {
+        const s = byId[tool.id];
+        return h("a", { class: `tool-chip status-${s.status}`, href: buildHash("gym", "round", { tool: tool.id }),
+          title: `${pick(tool, "use")} · ${t(`gym.core.status.${s.status}`)}` },
+        h("code", {}, tool.title), h("span", { class: "tool-score" }, `${s.mastered}/${s.needed}`));
+      })),
+    )),
+  );
 }
 
 export async function renderGym(ctx, root, param, query) {
@@ -35,6 +62,9 @@ async function renderOverview(ctx, root) {
     h("div", { class: "row" },
       h("a", { class: "btn btn-primary big", href: "#/gym/round" }, pending ? t("gym.round.continue") : t("gym.round.start", { n: ROUND_SIZE }))),
   ));
+
+  const coreBox = coreSection(ctx, srs, today);
+  if (coreBox) root.append(coreBox);
 
   for (const tier of [1, 2]) {
     const fams = summary.filter((f) => f.tier === tier);
@@ -69,23 +99,26 @@ async function renderRound(ctx, root, query) {
   const today = todayKey();
   let round = await loadRound(ctx.store);
   const wantFamily = query.family || null;
+  const wantTool = query.tool || null;
   const finished = !!round && !round.steps.some((s) => s.status === "pending");
 
-  if (!round || wantFamily || (finished && query.new)) {
+  if (!round || wantFamily || wantTool || (finished && query.new)) {
     const srs = await loadSrs(ctx.store);
-    round = buildRound({ content, srs, today, familyId: wantFamily });
+    round = buildRound({ content, srs, today, familyId: wantFamily, toolId: wantTool });
     round.startedAt = new Date().toISOString();
     await saveRound(ctx.store, round);
-    if (wantFamily || query.new) { ctx.navigate("#/gym/round"); return; }
+    if (wantFamily || wantTool || query.new) { ctx.navigate("#/gym/round"); return; }
   }
 
   const nextIndex = round.steps.findIndex((s) => s.status === "pending");
   const allDone = nextIndex === -1;
   const family = round.familyId ? familyOf(content, round.familyId) : null;
+  const tool = round.toolId ? toolOf(content, round.toolId) : null;
+  const scope = family ? pick(family, "title") : tool ? t("gym.tool.round", { tool: tool.title }) : "";
 
   root.append(h("header", { class: "screen-head" },
     h("h1", {}, t("gym.round.title")),
-    h("p", { class: "muted" }, `${round.date}${family ? ` · ${pick(family, "title")}` : ""}`),
+    h("p", { class: "muted" }, `${round.date}${scope ? ` · ${scope}` : ""}`),
   ));
 
   if (!round.steps.length) {
@@ -121,7 +154,7 @@ async function renderRound(ctx, root, query) {
     round.finishedAt = new Date().toISOString();
     await saveRound(ctx.store, round);
     await archiveRound(ctx.store, {
-      date: round.date, startedAt: round.startedAt, finishedAt: round.finishedAt, familyId: round.familyId,
+      date: round.date, startedAt: round.startedAt, finishedAt: round.finishedAt, familyId: round.familyId, toolId: round.toolId || null,
       items: round.steps.length, passed: round.steps.filter((s) => s.result === "passed").length,
     });
   }

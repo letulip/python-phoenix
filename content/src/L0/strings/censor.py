@@ -95,17 +95,23 @@ def censor(text, banned):
     ),
     senior=dict(
         code='''
+def mask(word, banned):
+    """Asterisks of the same length for a banned word (any case), the word itself otherwise."""
+    return "*" * len(word) if word.casefold() in banned else word
+
 def censor(text, banned):
     """Replace banned words (case-insensitive) with asterisks of the same length."""
-    return " ".join("*" * len(word) if word.casefold() in banned else word for word in text.split(" "))
+    return " ".join(mask(word, banned) for word in text.split(" "))
 ''',
-        note_en=("One join over a generator with a conditional expression: the whole rule in a line that still reads "
-                 "left to right. casefold is the correct case-insensitive comparison, not lower. A senior then says what "
-                 "the function does not handle, punctuation glued to words and leetspeak, and asks whether banned "
-                 "arrives lowercase or should be normalised at the boundary, before writing a single extra line."),
-        note_ru=("Один join по генератору с условным выражением: всё правило в одной строке, которая читается слева направо. "
-                 "casefold – корректное сравнение без учёта регистра, а не lower. Дальше сеньор говорит, чего функция не "
-                 "делает: знаки препинания, приклеенные к словам, и leetspeak, и спрашивает, приходит ли banned в нижнем "
-                 "регистре или его нормализовать на границе, прежде чем писать хоть одну лишнюю строку."),
+        note_en=("The rule for one word gets a name, and censor becomes a sentence: split, mask every word, join. Each "
+                 "line holds one idea, so nobody has to unpack a conditional inside a generator inside a join. casefold is "
+                 "the correct case-insensitive comparison, not lower. A senior then says what the function does not "
+                 "handle, punctuation glued to words and leetspeak, and asks whether banned arrives lowercase or should be "
+                 "normalised at the boundary, before writing a single extra line."),
+        note_ru=("Правило для одного слова получает имя, и censor читается как фраза: разрезать, замаскировать каждое "
+                 "слово, склеить. В каждой строке одна идея, никому не нужно распаковывать условие внутри генератора внутри "
+                 "join. casefold – корректное сравнение без учёта регистра, а не lower. Дальше сеньор говорит, чего функция "
+                 "не делает: знаки препинания, приклеенные к словам, и leetspeak, и спрашивает, приходит ли banned в "
+                 "нижнем регистре или его нормализовать на границе, прежде чем писать хоть одну лишнюю строку."),
     ),
 )

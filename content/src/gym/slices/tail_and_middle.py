@@ -2,6 +2,7 @@ META = dict(
     id="gym.slices.tail-and-middle", type="cloze", order=16,
     difficulty=1, minutes=1, world="tennis",
     concepts=["slicing"],
+    core=['slice'],
     title="Tail, head and middle",
     statement_en="Fill in the three slices: the last three scores, the first two, and everything except the first and the last. Each blank is the part inside the square brackets.",
     hints_en=["A negative start counts from the end ([-3:]), a stop alone cuts the head ([:2]), and [1:-1] drops one item at each end."],

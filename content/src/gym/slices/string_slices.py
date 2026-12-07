@@ -2,6 +2,7 @@ META = dict(
     id="gym.slices.string-slices", type="predict", order=18,
     difficulty=1, minutes=1, world="neutral",
     concepts=["string-slicing", "slicing"],
+    core=['slice', 'reverse-slice', 'last-index'],
     title="Read four string slices",
     statement_en="Strings slice exactly like lists. Write what this code prints, one line per print.",
     hints_en=["word[0] and word[-1] are single characters; [:3] is the first three, [-3:] the last three, [::-1] the whole word backwards."],

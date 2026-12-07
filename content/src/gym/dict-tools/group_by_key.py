@@ -2,6 +2,7 @@ META = dict(
     id="gym.dict-tools.group-by-key", type="rewrite", order=20,
     difficulty=1, minutes=1, world="bybit",
     concepts=["setdefault", "dict-basics"],
+    core=['setdefault', 'append'],
     title="Group with setdefault",
     statement_en="@NAME@(pairs) groups values by key with 'if key in groups ... else ...'. Rewrite the loop body as one line with setdefault: no if statement may remain.",
     hints_en=["groups.setdefault(key, []).append(value) creates the list on the first visit and appends every time."],
